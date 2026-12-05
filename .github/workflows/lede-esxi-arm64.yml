@@ -187,6 +187,8 @@ jobs:
             CONFIG_PACKAGE_dnsmasq-full=y \
             CONFIG_PACKAGE_kmod-tun=y \
             CONFIG_PACKAGE_kmod-nft-tproxy=y \
+            CONFIG_PACKAGE_kmod-nfnetlink-queue=y \
+            CONFIG_PACKAGE_kmod-nft-queue=y \
             CONFIG_PACKAGE_ruby=y \
             CONFIG_PACKAGE_ruby-yaml=y \
             CONFIG_PACKAGE_open-box-installer=y \
@@ -226,7 +228,9 @@ jobs:
             luci-theme-neobird \
             open-box-installer \
             lede-default-settings \
-            dnsmasq-full
+            dnsmasq-full \
+            kmod-nfnetlink-queue \
+            kmod-nft-queue
           do
             grep -q "^${package} " "${manifests[0]}" || {
               printf 'Required package is absent from the firmware manifest: %s\n' "$package" >&2
@@ -235,6 +239,19 @@ jobs:
           done
           artifact_dir="$RUNNER_TEMP/lede-esxi-arm64"
           mkdir -p "$artifact_dir"
+          kernel_version=$(awk '$1 == "kernel" && $2 == "-" {print $3}' "${manifests[0]}")
+          test -n "$kernel_version"
+          for package in kmod-nfnetlink-queue kmod-nft-queue; do
+            mapfile -t module_packages < <(find bin/targets/armsr/armv8/packages bin/packages -type f -name "${package}_*.ipk")
+            if (( ${#module_packages[@]} != 1 )); then
+              printf 'Expected one %s package; found %d\n' "$package" "${#module_packages[@]}" >&2
+              exit 1
+            fi
+            control_archive=$(tar -tf "${module_packages[0]}" | grep -E '(^|/)control\.tar\.gz$')
+            tar -xOf "${module_packages[0]}" "$control_archive" | tar -xzOf - ./control |
+              grep '^Depends: ' | grep -F -- "kernel (=$kernel_version)"
+            cp -- "${module_packages[0]}" "$artifact_dir/"
+          done
           mapfile -t theme_packages < <(find bin/packages -type f -name 'luci-theme-neobird_*.ipk')
           if (( ${#theme_packages[@]} != 1 )); then
             printf 'Expected one Neobird package; found %d\n' "${#theme_packages[@]}" >&2
