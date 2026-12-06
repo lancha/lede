@@ -2,7 +2,7 @@
 
 uci -q batch <<-EOF
 	set network.lan.proto='static'
-	set network.lan.ipaddr='192.168.0.188'
+	set network.lan.ipaddr='192.168.0.200'
 	set network.lan.netmask='255.255.255.0'
 	set network.lan.gateway='192.168.0.195'
 	set network.lan.dns='192.168.0.195'
