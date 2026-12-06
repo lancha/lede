@@ -870,11 +870,42 @@ div.btn {
     pointer-events: none;
 }
 
-/* Remove restrictive 160px cap and restore full-height buttons inside .right containers. */
-.cbi-button {
+/* Remove restrictive 160px cap and vertically center text across <a>, <button>, and <input> buttons. */
+.cbi-button,
+a.cbi-button,
+button.cbi-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 35px;
+    height: auto;
+    line-height: 1.3;
+    padding: 6px 14px;
     max-width: none;
     text-transform: none;
+    box-sizing: border-box;
+}
+
+input.cbi-button {
+    display: inline-block;
+    min-height: 35px;
+    height: 35px;
+    line-height: normal;
     padding: 0 14px;
+    max-width: none;
+    text-transform: none;
+    box-sizing: border-box;
+}
+
+/* iStore card buttons set display:block + padding:5px 14px over style.css height/line-height:35px. */
+a.app-btn.cbi-button,
+button.app-btn.cbi-button {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    height: 35px;
+    line-height: 1.3 !important;
+    padding: 0 14px !important;
 }
 
 .right .cbi-button,
@@ -1169,6 +1200,85 @@ body.modal-overlay-active .oc-floating-btn,
 body.modal-overlay-active [class*="oc-guide"],
 body.modal-overlay-active [class*="float-btn"] {
     z-index: 90;
+}
+
+/* Fix multi-select .cbi-dropdown[empty] exploding all <li> items vertically in ul.preview. */
+.cbi-dropdown > ul.preview {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    align-items: center;
+}
+
+.cbi-dropdown > ul.preview > li {
+    white-space: nowrap;
+    flex: 0 0 auto;
+    overflow-wrap: normal;
+}
+
+.cbi-dropdown:not([open]) > ul > li:not([placeholder]):not([display]),
+.cbi-dropdown[multiple]:not([open]) > ul > li:not([display]),
+.cbi-dropdown > ul.preview > li:not([placeholder]):not([display]),
+.cbi-dropdown[multiple] > ul.preview > li:not([display]) {
+    display: none;
+}
+
+.cbi-dropdown[open] > ul.dropdown > li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 6px 10px;
+    border-bottom: var(--cbilineColor);
+    white-space: normal;
+}
+
+.cbi-dropdown[open] > ul.dropdown > li:last-child {
+    border-bottom: 0;
+}
+
+.cbi-dropdown[multiple][open] > ul.dropdown > li > form {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    flex: 0 0 auto;
+}
+
+.cbi-dropdown[multiple][open] > ul.dropdown > li > form > input[type="checkbox"] {
+    margin: 0;
+}
+
+/* Keep highlight strictly inside ul.dropdown (not ul.preview) and distinguish selected vs hovered/focused. */
+.cbi-dropdown[open] > ul.preview > li[selected],
+.cbi-dropdown[open] > ul.preview > li.focus,
+.cbi-dropdown[open] > ul.preview > li:hover {
+    background: transparent;
+    color: var(--inputtextColor);
+}
+
+.cbi-dropdown[open] > ul.dropdown > li[selected] {
+    background: var(--sectionbgColor);
+    color: var(--activeColor);
+    font-weight: 600;
+}
+
+.cbi-dropdown[open] > ul.dropdown > li.focus,
+.cbi-dropdown[open] > ul.dropdown > li:hover {
+    background: var(--activeColor);
+    color: var(--bttextColor);
+}
+
+.cbi-dropdown .zonebadge {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 2px 6px;
+}
+
+.cbi-dropdown .zonebadge > .ifacebadge {
+    margin: 0;
+    padding: 2px 6px;
 }
 
 @media (max-width: 600px) {
