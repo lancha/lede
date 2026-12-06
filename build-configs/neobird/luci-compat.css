@@ -678,3 +678,523 @@ body.node-main-login #neobird-quicklinks {
         width: 100%;
     }
 }
+
+/*
+ * Modern LuCI modal, button, tooltip, badge, and responsive form fixes.
+ * Uses only existing Neobird palette variables (no color literals or overrides).
+ */
+
+/* Prevent legacy text-transform: capitalize from mangling paths and product names. */
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+    text-transform: none;
+}
+
+/* Prevent style.css em { padding-left: 10px } from creating gaps inside LuCI descriptions. */
+#maincontent em,
+.modal em {
+    padding-left: 0;
+}
+
+/* Align direct "Log out" sidebar link with expandable categories and iStore. */
+.main > .main-left > .nav > li > a[data-title="Log out"] {
+    display: block;
+    padding: .675rem 0 .675rem 2.5rem;
+}
+
+.main > .main-left > .nav > li > a[data-title="Log out"]::before {
+    content: "\238B";
+    position: absolute;
+    left: .7rem;
+}
+
+/* Lock background scroll while a modal is active. */
+body.modal-overlay-active {
+    overflow: hidden;
+}
+
+/* Restore contrast and elevation on modals in both light and dark modes. */
+#modal_overlay {
+    padding: 4vh 16px;
+}
+
+.modal {
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    box-shadow: var(--sectionShaddow), 0 0 0 1px var(--borderColor);
+}
+
+.modal > h3,
+.modal > h4 {
+    margin: 0 0 16px;
+    padding: 0 0 12px;
+    border-bottom: var(--cbilineColor);
+    color: var(--activeColor);
+    font-size: 1.15rem;
+}
+
+.modal > h5 {
+    margin: 16px 0 8px;
+    color: var(--textColor);
+    font-size: 0.95rem;
+}
+
+.modal > p {
+    margin: 0 0 12px;
+    line-height: 1.6;
+}
+
+.modal .cbi-section-node,
+.modal .cbi-tabcontainer {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* Extend #maincontent form, table, and label layout fixes into .modal. */
+.modal .cbi-value {
+    gap: 0;
+    min-width: 0;
+}
+
+.modal .cbi-value-title {
+    float: none;
+    flex: 0 0 33%;
+    min-width: 0;
+    padding: 12px 16px 12px 0;
+}
+
+.modal .cbi-value-field {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    max-width: 100%;
+}
+
+.modal .cbi-value-field > input[type="text"],
+.modal .cbi-value-field > input[type="password"],
+.modal .cbi-value-field > select,
+.modal .cbi-value-field > textarea,
+.modal .cbi-value-field > .cbi-dropdown,
+.modal input[type="text"],
+.modal input[type="password"],
+.modal select,
+.modal textarea {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+#maincontent textarea,
+.modal textarea {
+    width: 100%;
+    max-width: 100%;
+    border: var(--inputBorder);
+    box-sizing: border-box;
+}
+
+.modal .table .tr > .td,
+.modal .table .tr > .th {
+    padding: 12px;
+    vertical-align: middle;
+    line-height: 1.5;
+    border-bottom: var(--cbilineColor);
+}
+
+.modal .table .tr:last-child > .td,
+.modal .table .tr:last-child > .th {
+    border-bottom: 0;
+}
+
+.modal .label {
+    position: static;
+    inset: auto;
+}
+
+/* Unified footer bar for all LuCI modal variants (.right, .button-row, .cbi-page-actions). */
+.modal > .right,
+.modal .cbi-section > .right,
+.modal .button-row,
+.modal .cbi-page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin: 20px 0 0;
+    padding-top: 16px;
+    border-top: var(--cbilineColor);
+    text-align: right;
+}
+
+/* Base styles for native LuCI .btn elements (modals, processes, startup, software, WoL). */
+.btn,
+button.btn,
+a.btn,
+div.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 35px;
+    height: auto;
+    line-height: 1.3;
+    padding: 6px 14px;
+    margin: 0;
+    border: var(--inputBorder);
+    border-radius: 8px;
+    background: var(--inputbgColor);
+    color: var(--textColor);
+    font-size: 0.92rem;
+    font-family: inherit;
+    text-decoration: none;
+    text-transform: none;
+    white-space: nowrap;
+    cursor: pointer;
+    vertical-align: middle;
+    box-sizing: border-box;
+    transition: opacity 150ms ease, border-color 150ms ease;
+}
+
+.btn:hover,
+.btn:focus-visible {
+    border-color: var(--activeColor);
+    opacity: 0.92;
+}
+
+.btn[disabled],
+.btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* Remove restrictive 160px cap and restore full-height buttons inside .right containers. */
+.cbi-button {
+    max-width: none;
+    text-transform: none;
+    padding: 0 14px;
+}
+
+.right .cbi-button,
+.right .btn {
+    height: auto;
+    min-height: 35px;
+    line-height: 1.3;
+    padding: 6px 14px;
+    margin: 0;
+    min-width: 68px;
+}
+
+/* Clear primary vs secondary visual hierarchy on LuCI buttons. */
+.btn.cbi-button-positive,
+.btn.cbi-button-apply,
+.btn.important,
+.cbi-button.cbi-button-positive,
+.cbi-button.important {
+    background: var(--activeColor);
+    border: 1px solid var(--activeColor);
+    color: var(--bttextColor);
+}
+
+.btn.cbi-button-neutral,
+.cbi-button.cbi-button-neutral {
+    background: var(--inputbgColor);
+    border: var(--inputBorder);
+    color: var(--textColor);
+}
+
+.btn.cbi-button-neutral:hover,
+.cbi-button.cbi-button-neutral:hover {
+    background: var(--inputbgColor);
+    border-color: var(--activeColor);
+    color: var(--textColor);
+}
+
+/* Compact spacing for action buttons in dense tables (Processes, Startup, Firewall). */
+#maincontent .table .td .btn,
+#maincontent table td .btn,
+.modal .table .td .btn {
+    min-height: 30px;
+    padding: 4px 10px;
+    font-size: 0.85rem;
+}
+
+#maincontent .table .td .btn + .btn,
+#maincontent table td .btn + .btn,
+.modal .table .td .btn + .btn {
+    margin-left: 6px;
+}
+
+/* Keep .cbi-dropdown action buttons ("Save & Apply", Ping, Traceroute) aligned with .cbi-button. */
+.cbi-dropdown.btn,
+.cbi-dropdown.cbi-button {
+    min-height: 35px;
+    height: 35px;
+    min-width: auto;
+    padding: 0;
+    align-items: stretch;
+}
+
+.cbi-dropdown.btn > ul > li,
+.cbi-dropdown.cbi-button > ul > li {
+    padding: 0 10px;
+}
+
+.cbi-dropdown.cbi-button-apply,
+.cbi-dropdown.important {
+    background: var(--activeColor);
+    border: 1px solid var(--activeColor);
+    color: var(--bttextColor);
+}
+
+.cbi-dropdown.cbi-button-apply > .open,
+.cbi-dropdown.important > .open {
+    color: var(--bttextColor);
+}
+
+.cbi-dropdown.cbi-button-apply > ul.dropdown,
+.cbi-dropdown.important > ul.dropdown {
+    background: var(--inputbgColor);
+    color: var(--inputtextColor);
+}
+
+.cbi-dropdown img {
+    margin-right: 6px;
+}
+
+/* Inline control groups and dynamic lists (fixes Software page button overlap and IPv4/IPv6 + buttons). */
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px 16px;
+    margin: 12px 0 16px;
+}
+
+.controls > div {
+    flex: 1 1 18rem;
+    min-width: 0;
+}
+
+.controls > div:first-child,
+.controls > div:last-child {
+    flex-basis: 100%;
+}
+
+.controls > div > label {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.control-group {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+    vertical-align: middle;
+}
+
+.controls .control-group {
+    display: flex;
+    width: 100%;
+}
+
+.control-group > input[type="text"],
+.control-group > input[type="password"],
+.control-group > select,
+.control-group > .cbi-dropdown {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    max-width: 100%;
+    margin: 0;
+}
+
+.control-group > .btn,
+.control-group > .cbi-button {
+    flex: 0 0 auto;
+    min-width: auto;
+    margin: 0;
+}
+
+.cbi-dynlist {
+    width: 100%;
+    max-width: 42rem;
+    min-width: 0;
+}
+
+.cbi-dynlist > .item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+    padding: 6px 10px;
+    border: var(--inputBorder);
+    border-radius: 8px;
+    background: var(--inputbgColor);
+    color: var(--textColor);
+    cursor: pointer;
+}
+
+.cbi-dynlist > .add-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.cbi-dynlist > .add-item > input,
+.cbi-dynlist > .add-item > .cbi-dropdown {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    max-width: none;
+    margin: 0;
+}
+
+.cbi-dynlist > .add-item > .btn,
+.cbi-dynlist > .add-item > .cbi-button {
+    flex: 0 0 auto;
+    min-width: 38px;
+    padding: 6px 12px;
+    margin: 0;
+}
+
+.pager {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 12px 0;
+}
+
+.pager > .btn {
+    flex: 0 0 auto;
+    min-width: 44px;
+    width: auto;
+}
+
+/* Native LuCI hover tooltips (previously unstyled and permanently exploded inline). */
+.cbi-tooltip-container {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    cursor: help;
+}
+
+.cbi-tooltip {
+    position: absolute;
+    z-index: 1200;
+    left: 0;
+    top: calc(100% + 6px);
+    min-width: max-content;
+    max-width: min(26rem, 85vw);
+    padding: 8px 12px;
+    border: var(--inputBorder);
+    border-radius: 8px;
+    background: var(--sectionbgColor);
+    color: var(--textColor);
+    box-shadow: var(--sectionShaddow), 0 0 0 1px var(--borderColor);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    text-align: left;
+    white-space: normal;
+    transition: opacity 150ms ease;
+}
+
+.cbi-tooltip-container:hover > .cbi-tooltip,
+.cbi-tooltip-container:focus-within > .cbi-tooltip {
+    opacity: 1;
+    visibility: visible;
+}
+
+.cbi-tooltip strong {
+    font-size: inherit !important;
+    color: var(--textColor);
+}
+
+/* Fix dark-mode white-on-white badges, alerts, and UCI diff modals using Neobird variables. */
+.ifacebadge {
+    background-color: var(--inputbgColor);
+    color: var(--textColor);
+    border: var(--inputBorder);
+    gap: 6px;
+}
+
+.ifacebadge a,
+.ifacebadge strong,
+.ifacebadge var {
+    color: var(--textColor);
+}
+
+/* Restore SVG icons inside ifacebox/ifacebadge (style.css 22px left-padding hid SVG content). */
+.ifacebox-body img[src$=".svg"],
+.ifacebadge img[src$=".svg"] {
+    padding: 0 !important;
+    width: 20px !important;
+    height: 20px !important;
+}
+
+.alert-message {
+    background-color: var(--sectionbgColor);
+    color: var(--textColor);
+    border: var(--inputBorder);
+}
+
+.uci-change-list ins,
+.uci-change-list del,
+.uci-change-list var {
+    background-color: var(--inputbgColor);
+    color: var(--textColor);
+    border-color: var(--borderColor);
+}
+
+.uci-change-list ins {
+    border-left: 3px solid var(--activeColor);
+}
+
+/* Keep System Log filter selects inline instead of stretching to 550px. */
+body[class*="node-status-logs"] #maincontent select,
+body[class*="node-status-logs"] #maincontent input[type="text"] {
+    width: auto;
+    min-width: 8rem;
+}
+
+/* Keep OpenClash floating helper widgets below active modals. */
+body.modal-overlay-active .oc-floating-btn,
+body.modal-overlay-active [class*="oc-guide"],
+body.modal-overlay-active [class*="float-btn"] {
+    z-index: 90;
+}
+
+@media (max-width: 600px) {
+    .modal .cbi-value {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px 0;
+        margin: 0;
+    }
+    .modal .cbi-value-title,
+    .modal .cbi-value-field {
+        flex: 0 1 auto;
+        width: 100%;
+    }
+    .modal .cbi-value-title {
+        padding: 0 0 8px;
+    }
+    .modal .table .tr > .td,
+    .modal .table .tr > .th {
+        padding: 10px 8px;
+    }
+    .modal > .right,
+    .modal .cbi-section > .right,
+    .modal .button-row,
+    .modal .cbi-page-actions {
+        justify-content: flex-end;
+    }
+}
